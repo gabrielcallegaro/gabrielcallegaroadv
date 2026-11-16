@@ -130,8 +130,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         src: "https://www.googletagmanager.com/gtag/js?id=AW-18242464644",
       },
       {
+        async: true,
+        src: "https://www.googletagmanager.com/gtag/js?id=G-HXE3Q6NJC7",
+      },
+      {
         type: "text/javascript",
-        children: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18242464644');",
+        children: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18242464644');gtag('config','G-HXE3Q6NJC7');",
       },
     ],
   }),
