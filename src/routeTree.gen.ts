@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BancarioRouteImport } from './routes/bancario'
+import { Route as CalculadoraTrabalhistaRouteImport } from './routes/calculadora-trabalhista'
+import { Route as LoginadminCallegaroRouteImport } from './routes/loginadmin-callegaro'
 import { Route as PrevidenciaRouteImport } from './routes/previdencia'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -24,6 +26,16 @@ const IndexRoute = IndexRouteImport.update({
 const BancarioRoute = BancarioRouteImport.update({
   id: '/bancario',
   path: '/bancario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalculadoraTrabalhistaRoute = CalculadoraTrabalhistaRouteImport.update({
+  id: '/calculadora-trabalhista',
+  path: '/calculadora-trabalhista',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginadminCallegaroRoute = LoginadminCallegaroRouteImport.update({
+  id: '/loginadmin-callegaro',
+  path: '/loginadmin-callegaro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrevidenciaRoute = PrevidenciaRouteImport.update({
@@ -50,6 +62,8 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bancario': typeof BancarioRoute
+  '/calculadora-trabalhista': typeof CalculadoraTrabalhistaRoute
+  '/loginadmin-callegaro': typeof LoginadminCallegaroRoute
   '/previdencia': typeof PrevidenciaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -58,6 +72,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bancario': typeof BancarioRoute
+  '/calculadora-trabalhista': typeof CalculadoraTrabalhistaRoute
+  '/loginadmin-callegaro': typeof LoginadminCallegaroRoute
   '/previdencia': typeof PrevidenciaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -67,6 +83,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bancario': typeof BancarioRoute
+  '/calculadora-trabalhista': typeof CalculadoraTrabalhistaRoute
+  '/loginadmin-callegaro': typeof LoginadminCallegaroRoute
   '/previdencia': typeof PrevidenciaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -77,6 +95,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bancario'
+    | '/calculadora-trabalhista'
+    | '/loginadmin-callegaro'
     | '/previdencia'
     | '/sitemap.xml'
     | '/blog/$slug'
@@ -85,6 +105,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bancario'
+    | '/calculadora-trabalhista'
+    | '/loginadmin-callegaro'
     | '/previdencia'
     | '/sitemap.xml'
     | '/blog/$slug'
@@ -93,6 +115,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/bancario'
+    | '/calculadora-trabalhista'
+    | '/loginadmin-callegaro'
     | '/previdencia'
     | '/sitemap.xml'
     | '/blog/$slug'
@@ -102,6 +126,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BancarioRoute: typeof BancarioRoute
+  CalculadoraTrabalhistaRoute: typeof CalculadoraTrabalhistaRoute
+  LoginadminCallegaroRoute: typeof LoginadminCallegaroRoute
   PrevidenciaRoute: typeof PrevidenciaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -122,6 +148,20 @@ declare module '@tanstack/react-router' {
       path: '/bancario'
       fullPath: '/bancario'
       preLoaderRoute: typeof BancarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculadora-trabalhista': {
+      id: '/calculadora-trabalhista'
+      path: '/calculadora-trabalhista'
+      fullPath: '/calculadora-trabalhista'
+      preLoaderRoute: typeof CalculadoraTrabalhistaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loginadmin-callegaro': {
+      id: '/loginadmin-callegaro'
+      path: '/loginadmin-callegaro'
+      fullPath: '/loginadmin-callegaro'
+      preLoaderRoute: typeof LoginadminCallegaroRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/previdencia': {
@@ -158,6 +198,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BancarioRoute: BancarioRoute,
+  CalculadoraTrabalhistaRoute: CalculadoraTrabalhistaRoute,
+  LoginadminCallegaroRoute: LoginadminCallegaroRoute,
   PrevidenciaRoute: PrevidenciaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,
