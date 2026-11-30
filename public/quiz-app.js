@@ -980,7 +980,7 @@ function cardLead(l) {
     <div class="act">
       <select data-st="${esc(l.id)}" aria-label="Status">${STATUS.map(([v, t]) => `<option value="${v}" ${l.status === v ? "selected" : ""}>${t}</option>`).join("")}</select>
       ${tel ? `<a class="wa-s" href="https://wa.me/55${tel}?text=${oi}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : ""}
-      ${l.pdf ? `<a class="btn" href="${esc(l.pdf)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">PDF salvo no Drive</a>` : ""}
+      ${l.pdfId || l.pdf ? `<a class="btn" href="${esc(l.pdfId ? "https://drive.google.com/file/d/" + encodeURIComponent(l.pdfId) + "/view" : l.pdf)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">PDF salvo no Drive</a>` : ""}
       <button class="btn" data-pdf="${esc(l.id)}">PDF do cálculo</button>
       <button class="btn" data-del="${esc(l.id)}">Excluir</button>
     </div>
