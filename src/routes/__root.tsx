@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import playfairWoff2 from "@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { captureWhatsAppSource } from "../lib/whatsapp-source";
 
 function NotFoundComponent() {
   return (
@@ -123,6 +124,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       {
         type: "text/javascript",
+        // Guarda a origem da visita (utm_source=bing) antes de qualquer renderização.
+        children: `try{var s=null;new URLSearchParams(location.search).forEach(function(v,k){if(k.toLowerCase()==="utm_source"&&String(v).toLowerCase()==="bing")s="bing";});if(s)sessionStorage.setItem("origem",s);}catch(e){}`,
+      },
+      {
+        type: "text/javascript",
         children: "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PTWB6VN9');",
       },
       {
@@ -170,6 +176,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Guarda a origem da visita (utm_source=bing) em qualquer página do site.
+  useEffect(() => {
+    captureWhatsAppSource();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

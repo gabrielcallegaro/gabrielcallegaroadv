@@ -3,6 +3,8 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { getPostBySlug, posts, type BlogPost } from "@/content/blog";
+import { WHATSAPP_URL } from "@/lib/contact";
+import { useWhatsAppLink } from "@/hooks/use-whatsapp-link";
 
 export const Route = createFileRoute("/blog/$slug")({
   head: ({ params }) => {
@@ -81,8 +83,13 @@ export const Route = createFileRoute("/blog/$slug")({
 
 function PostPage() {
   const { slug } = Route.useParams();
+  const ctaHref = useWhatsAppLink(WHATSAPP_URL);
   const post = getPostBySlug(slug);
   if (!post) return null;
+
+  // O botão do fim do artigo vem pronto no HTML do post: troca-se pelo link
+  // do Bing quando a visita veio do Bing.
+  const content = post.content.replaceAll(WHATSAPP_URL, ctaHref);
 
   const trackWhatsAppClick = (event: React.MouseEvent<HTMLDivElement>) => {
     const target = event.target;
@@ -120,7 +127,7 @@ function PostPage() {
           <div
             onClick={trackWhatsAppClick}
             className="blog-content mt-10 text-neutral-800 leading-relaxed space-y-5 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-[var(--brand-darker)] [&_h2]:mt-10 [&_h2]:mb-2 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[var(--brand-darker)] [&_h3]:mt-7 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_a]:text-[var(--brand-wine)] [&_a]:underline [&_strong]:font-semibold [&_blockquote]:border-l-4 [&_blockquote]:border-[var(--brand-wine)] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-neutral-700 [&_img]:w-full [&_img]:rounded-lg [&_img]:my-8 [&_img]:shadow-sm [&_.cta-button]:no-underline [&_.cta-button]:inline-flex [&_.cta-button]:items-center [&_.cta-button]:justify-center [&_.cta-button]:gap-2 [&_.cta-button]:bg-[var(--brand-wine)] [&_.cta-button]:text-white [&_.cta-button]:px-8 [&_.cta-button]:py-3.5 [&_.cta-button]:rounded-full [&_.cta-button]:border [&_.cta-button]:border-white/10 [&_.cta-button]:font-medium [&_.cta-button]:shadow-elegant [&_.cta-button]:transition-smooth [&_.cta-button]:mt-6 hover:[&_.cta-button]:-translate-y-0.5 hover:[&_.cta-button]:shadow-glow active:[&_.cta-button]:scale-[0.98]"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: content }}
           />
 
           {posts.length > 1 && (
